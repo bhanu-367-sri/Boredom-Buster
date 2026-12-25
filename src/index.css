@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+@theme {
+  /* Core palette */
+  --color-navy: #1E1B3A;
+  --color-navy-soft: #433E63;
+  --color-surface: #FFFFFF;
+
+  /* Category: Stories (Peach) */
+  --color-peach-bg: #FFF1EC;
+  --color-peach-border: #F5BBA5;
+  --color-peach-circle: #FCE1D6;
+  --color-peach-accent: #FF7C5C;
+  --color-peach-shadow: rgba(245, 160, 130, 0.22);
+
+  /* Category: Mini Games (Mint) */
+  --color-mint-bg: #EBFBF9;
+  --color-mint-border: #A4DFD6;
+  --color-mint-circle: #D0F2EC;
+  --color-mint-accent: #3FC0B4;
+  --color-mint-shadow: rgba(98, 200, 188, 0.22);
+
+  /* Category: Puzzles (Lavender) */
+  --color-lavender-bg: #F3EEFF;
+  --color-lavender-border: #CBBCEB;
+  --color-lavender-circle: #E4D9FB;
+  --color-lavender-accent: #9C6AE8;
+  --color-lavender-shadow: rgba(156, 120, 224, 0.22);
+
+  /* Category: Sudoku (Yellow) */
+  --color-yellow-bg: #FFF9E4;
+  --color-yellow-border: #F3DE9A;
+  --color-yellow-circle: #FDF0BA;
+  --color-yellow-accent: #FFBE38;
+  --color-yellow-shadow: rgba(242, 198, 92, 0.24);
+
+  /* Typography */
+  --font-display: "Fredoka", "Nunito", ui-rounded, system-ui, sans-serif;
+  --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #FFFFFF;
+    color: #1E1B3A;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
+}
+
+/* Thin pastel rainbow bar under the sticky navbar */
+.pastel-rainbow-bar {
+  background: linear-gradient(
+    90deg,
+    #BFA6F7 0%,
+    #9BE0F8 22%,
+    #A2F0D4 44%,
+    #FCEB9A 66%,
+    #FFCCA6 84%,
+    #F9A8CB 100%
+  );
+}
+
+/* Pastel gradient "Surprise Me!" button */
+.surprise-btn {
+  background: linear-gradient(
+    110deg,
+    #E6DFFF 0%,
+    #D6F3FA 28%,
+    #EAFCE8 52%,
+    #FFF7D6 74%,
+    #FFE2EC 100%
+  );
+  border: 1.5px solid #D9CFF2;
+  box-shadow:
+    0 3px 10px -2px rgba(156, 120, 224, 0.2),
+    0 2px 6px -2px rgba(255, 160, 190, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+}
+
+.surprise-btn:hover {
+  transform: translateY(-1.5px);
+  box-shadow:
+    0 6px 16px -3px rgba(156, 120, 224, 0.28),
+    0 3px 10px -2px rgba(255, 145, 185, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  filter: saturate(1.1);
+}
+
+.surprise-btn:active {
+  transform: translateY(0px) scale(0.98);
+}
+
+/* Playful bold outlined heading */
+.hero-title-front {
+  color: #FFFFFF;
+  -webkit-text-stroke: 6px #1E1B3A;
+  paint-order: stroke fill;
+  stroke-linejoin: round;
+  text-shadow: 0 2px 0 #1E1B3A;
+}
+
+.hero-title-shadow {
+  background: linear-gradient(
+    90deg,
+    #B6D9FF 0%,
+    #D2B8FF 28%,
+    #F9B5D0 55%,
+    #FFE39B 80%,
+    #A9ECDC 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 6px transparent;
+  paint-order: stroke fill;
+  filter: drop-shadow(0 3px 6px rgba(186, 152, 232, 0.28));
+}
+
+@media (max-width: 640px) {
+  .hero-title-front {
+    -webkit-text-stroke: 5px #1E1B3A;
+  }
+
+  .hero-title-shadow {
+    -webkit-text-stroke: 5px transparent;
+  }
+}
+
+/* Category card subtle tinted shadows */
+.card-peach {
+  background-color: var(--color-peach-bg);
+  border-color: var(--color-peach-border);
+  box-shadow: 0 6px 18px -6px var(--color-peach-shadow), 0 2px 4px rgba(30, 27, 58, 0.03);
+}
+.card-peach:hover {
+  box-shadow: 0 14px 28px -8px rgba(245, 130, 100, 0.3), 0 4px 8px rgba(30, 27, 58, 0.04);
+}
+
+.card-mint {
+  background-color: var(--color-mint-bg);
+  border-color: var(--color-mint-border);
+  box-shadow: 0 6px 18px -6px var(--color-mint-shadow), 0 2px 4px rgba(30, 27, 58, 0.03);
+}
+.card-mint:hover {
+  box-shadow: 0 14px 28px -8px rgba(63, 192, 180, 0.3), 0 4px 8px rgba(30, 27, 58, 0.04);
+}
+
+.card-lavender {
+  background-color: var(--color-lavender-bg);
+  border-color: var(--color-lavender-border);
+  box-shadow: 0 6px 18px -6px var(--color-lavender-shadow), 0 2px 4px rgba(30, 27, 58, 0.03);
+}
+.card-lavender:hover {
+  box-shadow: 0 14px 28px -8px rgba(156, 106, 232, 0.28), 0 4px 8px rgba(30, 27, 58, 0.04);
+}
+
+.card-yellow {
+  background-color: var(--color-yellow-bg);
+  border-color: var(--color-yellow-border);
+  box-shadow: 0 6px 18px -6px var(--color-yellow-shadow), 0 2px 4px rgba(30, 27, 58, 0.03);
+}
+.card-yellow:hover {
+  box-shadow: 0 14px 28px -8px rgba(240, 186, 62, 0.32), 0 4px 8px rgba(30, 27, 58, 0.04);
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 4.5s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: floatSlow 4.8s ease-in-out 0.6s infinite;
+}
