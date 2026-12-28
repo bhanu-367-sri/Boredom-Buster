@@ -392,7 +392,7 @@ export default function Navbar() {
 
                 {filteredSudoku.length === 0 && filteredGames.length === 0 && filteredPuzzles.length === 0 && filteredStories.length === 0 && filteredCategories.length === 0 && (
                   <p className="px-3 py-2.5 text-xs font-medium text-[#645E85]">
-                    No matches for &ldquo;{query}&rdquo;. Try Snake, Sudoku, Riddle, or Dragon!
+                    No matches for &ldquo;{query}&rdquo;. Try 2048, Mole, Simon, Sudoku, or Riddle!
                   </p>
                 )}
               </div>

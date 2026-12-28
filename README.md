@@ -4,16 +4,16 @@ Instant cure for boring days — a cheerful **React + Vite + Tailwind CSS** web 
 
 ## Features
 
-- **Home (`/`)**: Responsive 2x2 pastel hub cards with custom SVG illustrations, sticky rainbow-bordered Navbar, cross-module live search, and global **Surprise Me!** launcher.
-- **Stories (`/stories`)**: 24 original short stories across 6 genres (`Fun`, `Comedy`, `Adventure`, `Moral`, `Fantasy`, `Mystery`), illustrated SVG covers, sorting, and a cozy Story Reader (`/stories/:storyId`) with `A−` / `A` / `A+` font-size controls.
-- **Mini Games (`/games`)**: 6 playable games with category filters and local `High Scores` (`localStorage`):
-  - **Snake Game** (HTML5 Canvas, keyboard + mobile D-pad)
-  - **Paint a Picture** (color palette, brush sizes, eraser, undo, PNG download)
-  - **Combine the Dots** (3 interactive SVG dot-to-dot drawings)
-  - **Brick Buster** (pastel arcade Breakout)
-  - **Memory Match** (4x4 animal pairs)
-  - **Tic-Tac-Toe** (2 Players & vs Bot)
-- **Puzzles (`/puzzles`)**: 6 interactive solvers with category filters:
+- **Home (`/`)**: Responsive 2x2 pastel hub cards with custom SVG illustrations, sticky rainbow-bordered Navbar (`Home`, `About Us`, cross-module live search, **Surprise Me!** launcher, and Profile icon).
+- **Stories (`/stories`)**: **60 short, simple-English stories** (10 per genre across `Fun`, `Comedy`, `Adventure`, `Moral`, `Fantasy`, and `Mystery`), illustrated SVG covers, sorting, and a cozy Story Reader (`/stories/:storyId`) with `A−` / `A` / `A+` font-size controls.
+- **Mini Games (`/games`)**: 6 playable games in a single clean grid with local best scores (`localStorage`):
+  - **Whack-a-Mole** (30s timer, popping moles, live score)
+  - **2048** (arrow keys, swipe gestures, & on-screen directional buttons)
+  - **Dino Jump** (HTML5 Canvas endless jump runner)
+  - **Simon Says** (flashing pastel color sequence memory game)
+  - **Rock, Paper, Scissors** (quick rounds vs computer with scoreboard)
+  - **Reaction Speed Test** (millisecond reflex timer)
+- **Puzzles (`/puzzles`)**: 6 interactive solvers shown in one grid:
   - **Daily Riddles** (10 riddles, hints, reveal, points)
   - **Jigsaw Puzzles** (3x3 swappable scenes with Peek preview)
   - **Word Search** (drag or two-tap selection across 2 grids)

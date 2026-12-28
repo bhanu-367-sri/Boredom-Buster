@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { ChevronRight, Play, Gamepad2, Trophy, Sparkles, Zap } from 'lucide-react';
+import { ChevronRight, Play, Gamepad2, Sparkles, Zap } from 'lucide-react';
 import GameCover from '../components/GameCover';
 import GameModal from '../components/GameModal';
 import {
@@ -8,18 +8,17 @@ import {
   SparkleAccentsRight,
   ArcadeControllerIcon,
 } from '../components/Illustrations';
-import { GAME_TABS, GAMES, getGameById } from '../data/games';
+import { GAMES, getGameById } from '../data/games';
 import { loadHighScores } from '../utils/scores';
-import SnakeGame from '../components/games/SnakeGame';
-import PaintGame from '../components/games/PaintGame';
-import DotsGame from '../components/games/DotsGame';
-import BrickBusterGame from '../components/games/BrickBusterGame';
-import MemoryMatchGame from '../components/games/MemoryMatchGame';
-import TicTacToeGame from '../components/games/TicTacToeGame';
+import WhackAMoleGame from '../components/games/WhackAMoleGame';
+import Game2048 from '../components/games/Game2048';
+import EndlessJumpGame from '../components/games/EndlessJumpGame';
+import SimonSaysGame from '../components/games/SimonSaysGame';
+import RpsGame from '../components/games/RpsGame';
+import ReactionTestGame from '../components/games/ReactionTestGame';
 
 export default function GamesPage() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const [activeTab, setActiveTab] = useState('all');
   const [activeGameId, setActiveGameId] = useState(() => searchParams.get('play') || null);
   const [scores, setScores] = useState(() => loadHighScores());
 
@@ -27,18 +26,14 @@ export default function GamesPage() {
   const activeGame = activeGameId ? getGameById(activeGameId) : null;
 
   const visibleGames = useMemo(() => {
-    return GAMES.filter((game) => {
-      if (searchQuery) {
-        return (
-          game.title.toLowerCase().includes(searchQuery) ||
-          game.tag.toLowerCase().includes(searchQuery) ||
-          game.description.toLowerCase().includes(searchQuery)
-        );
-      }
-      if (activeTab === 'all' || activeTab === 'scores') return true;
-      return game.categories.includes(activeTab);
-    });
-  }, [activeTab, searchQuery]);
+    if (!searchQuery) return GAMES;
+    return GAMES.filter(
+      (game) =>
+        game.title.toLowerCase().includes(searchQuery) ||
+        game.tag.toLowerCase().includes(searchQuery) ||
+        game.description.toLowerCase().includes(searchQuery)
+    );
+  }, [searchQuery]);
 
   function openGame(gameId) {
     setActiveGameId(gameId);
@@ -59,29 +54,20 @@ export default function GamesPage() {
     setSearchParams(next, { replace: true });
   }
 
-  function formatScore(game) {
-    if (game.id === 'paint') return 'Sandbox';
-    const val = scores[game.id];
-    if (val === null || val === undefined || (game.id !== 'memory-match' && val === 0)) {
-      return '—';
-    }
-    return `${val} ${game.scoreUnit}`;
-  }
-
   function renderActiveGame() {
     switch (activeGameId) {
-      case 'snake':
-        return <SnakeGame onScoreUpdate={setScores} />;
-      case 'paint':
-        return <PaintGame />;
-      case 'combine-dots':
-        return <DotsGame onScoreUpdate={setScores} />;
-      case 'brick-buster':
-        return <BrickBusterGame onScoreUpdate={setScores} />;
-      case 'memory-match':
-        return <MemoryMatchGame onScoreUpdate={setScores} />;
-      case 'tic-tac-toe':
-        return <TicTacToeGame onScoreUpdate={setScores} />;
+      case 'whack-a-mole':
+        return <WhackAMoleGame onScoreUpdate={setScores} />;
+      case '2048':
+        return <Game2048 onScoreUpdate={setScores} />;
+      case 'endless-jump':
+        return <EndlessJumpGame onScoreUpdate={setScores} />;
+      case 'simon-says':
+        return <SimonSaysGame onScoreUpdate={setScores} />;
+      case 'rps':
+        return <RpsGame onScoreUpdate={setScores} />;
+      case 'reaction-test':
+        return <ReactionTestGame onScoreUpdate={setScores} />;
       default:
         return null;
     }
@@ -129,45 +115,6 @@ export default function GamesPage() {
           </p>
         </section>
 
-        {/* 6 Pastel Category Filter Tabs */}
-        <section aria-label="Game categories" className="mt-7 sm:mt-8">
-          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-6">
-            {GAME_TABS.map((tab) => {
-              const isActive = !searchQuery && activeTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => {
-                    setActiveTab(tab.id);
-                    if (searchQuery) clearSearch();
-                  }}
-                  aria-pressed={isActive}
-                  className={`relative flex cursor-pointer items-center justify-center gap-1.5 rounded-2xl border-[1.8px] px-2.5 py-2.5 text-center text-[0.8rem] font-extrabold text-[#1E1B3A] transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E1B3A]/25 sm:px-3 sm:py-3 sm:text-[0.86rem] ${
-                    tab.bg
-                  } ${
-                    isActive
-                      ? `${tab.activeBorder} ${tab.activeShadow} -translate-y-0.5`
-                      : `${tab.border} hover:-translate-y-0.5 hover:shadow-sm`
-                  }`}
-                >
-                  {isActive && (
-                    <span
-                      className={`absolute -top-2.5 right-2 rounded-full border px-2 py-0.5 text-[0.6rem] font-extrabold leading-none tracking-wide ${tab.activeBadge}`}
-                    >
-                      Active
-                    </span>
-                  )}
-                  <span className="whitespace-nowrap">{tab.label}</span>
-                  <span aria-hidden="true" className="shrink-0 text-[0.88rem] sm:text-[0.95rem]">
-                    {tab.emoji}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </section>
-
         {/* Search Indicator */}
         {searchQuery && (
           <div className="mt-6 flex flex-wrap items-center gap-2">
@@ -186,47 +133,9 @@ export default function GamesPage() {
           </div>
         )}
 
-        {/* High Scores View OR Game Cards Grid */}
-        {activeTab === 'scores' && !searchQuery ? (
-          <section className="mt-7 overflow-hidden rounded-3xl border-[1.5px] border-[#C9CEF6] bg-[#F6F7FF] p-5 shadow-sm sm:p-7">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <Trophy className="h-6 w-6 text-[#6C77E6]" />
-                <h2 className="font-display text-2xl font-bold text-[#1E1B3A]">
-                  Your Local High Scores
-                </h2>
-              </div>
-              <span className="rounded-full bg-white px-3 py-1 text-xs font-bold text-[#5A5E7A] shadow-2xs">
-                Saved in this browser
-              </span>
-            </div>
-
-            <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {GAMES.map((game) => (
-                <div
-                  key={game.id}
-                  className="flex items-center justify-between gap-3 rounded-2xl border border-[#E2E5F9] bg-white p-4 shadow-2xs"
-                >
-                  <div>
-                    <p className="font-display text-base font-bold text-[#1E1B3A]">{game.title}</p>
-                    <p className="text-xs font-semibold text-[#6E6890]">{game.scoreLabel}</p>
-                    <p className="mt-1 font-display text-lg font-bold text-[#353FA3]">
-                      {formatScore(game)}
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => openGame(game.id)}
-                    className="surprise-btn shrink-0 cursor-pointer rounded-xl px-3.5 py-2 text-xs font-bold text-[#1E1B3A]"
-                  >
-                    Play
-                  </button>
-                </div>
-              ))}
-            </div>
-          </section>
-        ) : visibleGames.length > 0 ? (
-          <div className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+        {/* Single Clean Games Grid */}
+        {visibleGames.length > 0 ? (
+          <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
             {visibleGames.map((game) => (
               <article
                 key={game.id}
@@ -248,7 +157,7 @@ export default function GamesPage() {
                 {/* Card Body */}
                 <div className="flex flex-1 flex-col p-4">
                   <div className="flex items-center justify-between gap-2">
-                    <h2 className="font-display text-[1.1rem] font-bold leading-snug text-[#1E1B3A]">
+                    <h2 className="font-display text-[1.08rem] font-bold leading-snug text-[#1E1B3A]">
                       {game.title}
                     </h2>
                     <span
@@ -278,7 +187,7 @@ export default function GamesPage() {
           <div className="mt-8 rounded-2xl border-[1.5px] border-dashed border-[#D8D1EA] bg-[#FAF8FF] px-6 py-12 text-center">
             <p className="font-display text-xl font-bold text-[#1E1B3A]">No games matched that search</p>
             <p className="mt-1.5 text-sm font-medium text-[#5E587D]">
-              Try searching for Snake, Paint, Dots, Brick, Memory, or Tic-Tac-Toe.
+              Try searching for Whack-a-Mole, 2048, Dino Jump, Simon Says, Rock Paper Scissors, or Reaction Speed.
             </p>
             <button
               type="button"
@@ -294,8 +203,8 @@ export default function GamesPage() {
         <footer className="mt-10 flex flex-wrap items-center justify-center gap-1.5 border-t border-[#F0EDF7] pt-5 text-center text-xs font-semibold text-[#6E6890] sm:text-sm">
           <Zap className="h-4 w-4 fill-[#FFD35C] text-[#E6AF24]" aria-hidden="true" />
           <span>
-            Trending Game: <strong className="text-[#1E1B3A]">Snake Game</strong>
-            {scores.snake > 0 ? ` (Your Best: ${scores.snake} pts)` : ' · Beat your high score!'}
+            Trending Game: <strong className="text-[#1E1B3A]">2048</strong>
+            {scores['2048'] > 0 ? ` (Your Best: ${scores['2048']} pts)` : ' · Beat your high score!'}
           </span>
         </footer>
       </div>

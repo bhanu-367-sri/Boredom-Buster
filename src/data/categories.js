@@ -70,9 +70,5 @@ export const CATEGORIES = [
 
 export const NAV_LINKS = [
   { label: 'Home', path: '/' },
-  { label: 'Stories', path: '/stories' },
-  { label: 'Games', path: '/games' },
-  { label: 'Puzzles', path: '/puzzles' },
-  { label: 'Sudoku', path: '/sudoku' },
   { label: 'About Us', path: '/about' },
 ];

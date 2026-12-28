@@ -8,7 +8,7 @@ import {
   SparkleAccentsRight,
   PuzzleBulbIcon,
 } from '../components/Illustrations';
-import { PUZZLE_TABS, PUZZLES, getPuzzleById } from '../data/puzzles';
+import { PUZZLES, getPuzzleById } from '../data/puzzles';
 import DailyRiddlesPuzzle from '../components/puzzles/DailyRiddlesPuzzle';
 import WordSearchPuzzle from '../components/puzzles/WordSearchPuzzle';
 import JigsawPuzzle from '../components/puzzles/JigsawPuzzle';
@@ -18,7 +18,6 @@ import MatchstickPuzzle from '../components/puzzles/MatchstickPuzzle';
 
 export default function PuzzlesPage() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const [activeTab, setActiveTab] = useState('all');
   const [activePuzzleId, setActivePuzzleId] = useState(() => searchParams.get('solve') || null);
   const [earnedPoints, setEarnedPoints] = useState(0);
 
@@ -34,10 +33,9 @@ export default function PuzzlesPage() {
           puzzle.description.toLowerCase().includes(searchQuery)
         );
       }
-      if (activeTab === 'all') return true;
-      return puzzle.categories.includes(activeTab);
+      return true;
     });
-  }, [activeTab, searchQuery]);
+  }, [searchQuery]);
 
   function openPuzzle(puzzleId) {
     setActivePuzzleId(puzzleId);
@@ -117,45 +115,6 @@ export default function PuzzlesPage() {
           <p className="mt-2.5 max-w-2xl text-[0.94rem] font-semibold leading-snug text-[#3D385B] sm:text-[1.03rem]">
             Tease your brain with daily riddles, jigsaw puzzles, word hunts, and logic challenges!
           </p>
-        </section>
-
-        {/* 6 Pastel Category Filter Tabs */}
-        <section aria-label="Puzzle categories" className="mt-7 sm:mt-8">
-          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-6">
-            {PUZZLE_TABS.map((tab) => {
-              const isActive = !searchQuery && activeTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => {
-                    setActiveTab(tab.id);
-                    if (searchQuery) clearSearch();
-                  }}
-                  aria-pressed={isActive}
-                  className={`relative flex cursor-pointer items-center justify-center gap-1.5 rounded-2xl border-[1.8px] px-2.5 py-2.5 text-center text-[0.79rem] font-extrabold text-[#1E1B3A] transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E1B3A]/25 sm:px-3 sm:py-3 sm:text-[0.84rem] ${
-                    tab.bg
-                  } ${
-                    isActive
-                      ? `${tab.activeBorder} ${tab.activeShadow} -translate-y-0.5`
-                      : `${tab.border} hover:-translate-y-0.5 hover:shadow-sm`
-                  }`}
-                >
-                  {isActive && (
-                    <span
-                      className={`absolute -top-2.5 right-2 rounded-full border px-2 py-0.5 text-[0.6rem] font-extrabold leading-none tracking-wide ${tab.activeBadge}`}
-                    >
-                      Active
-                    </span>
-                  )}
-                  <span className="whitespace-nowrap">{tab.label}</span>
-                  <span aria-hidden="true" className="shrink-0 text-[0.86rem]">
-                    {tab.emoji}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
         </section>
 
         {/* Search Indicator */}

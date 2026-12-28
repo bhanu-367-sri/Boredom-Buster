@@ -1,11 +1,12 @@
-const STORAGE_KEY = 'boredom-buster-high-scores-v1';
+const STORAGE_KEY = 'boredom-buster-high-scores-v2';
 
 const DEFAULT_SCORES = {
-  snake: 0,
-  'brick-buster': 0,
-  'memory-match': null, // lower moves is better
-  'combine-dots': 0, // puzzles completed
-  'tic-tac-toe': 0, // wins
+  'whack-a-mole': 0,
+  '2048': 0,
+  'endless-jump': 0,
+  'simon-says': 0,
+  rps: 0, // total wins
+  'reaction-test': null, // lowest ms is best
 };
 
 export function loadHighScores() {
